@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelian Hotel — Mediterranean Luxury Retreat</title>
+  <meta name="description"
+    content="Nestled along the coast, Aurelian offers an unforgettable escape where timeless luxury meets the warmth of Mediterranean hospitality." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─────────────────────────────────────────── */
+    :root {
+      --background: hsl(30, 20%, 97%);
+      --foreground: hsl(30, 10%, 12%);
+      --card: hsl(30, 15%, 95%);
+      --card-foreground: hsl(30, 10%, 12%);
+      --primary: hsl(30, 30%, 25%);
+      --primary-foreground: hsl(30, 20%, 97%);
+      --secondary: hsl(30, 12%, 90%);
+      --muted: hsl(30, 10%, 92%);
+      --muted-foreground: hsl(30, 8%, 50%);
+      --accent: hsl(35, 45%, 48%);
+      --border: hsl(30, 12%, 88%);
+      --font-display: "Cormorant Garamond", serif;
+      --font-body: "Montserrat", sans-serif;
+    }
+
+    /* ─── Reset & Base ──────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--font-display);
+      font-weight: 500;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ─── Utilities ─────────────────────────────────────────────── */
+    .section-padding {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-padding {
+        padding-left: 3rem;
+        padding-right: 3rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .section-padding {
+        padding-left: 6rem;
+        padding-right: 6rem;
+      }
+    }
+
+    /* ─── Navbar ────────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      transition: background-color 0.5s, border-color 0.5s, backdrop-filter 0.5s;
+      background-color: hsla(30, 20%, 97%, 0.95);
+      opacity: 0.8;
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar.scrolled {
+      background-color: hsla(30, 20%, 97%, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+    }
+
+    .navbar-brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--foreground);
+      transition: color 0.5s;
+    }
+
+    .navbar.scrolled .navbar-brand {
+      color: var(--foreground);
+    }
+
+    .navbar-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    @media (min-width: 768px) {
+      .navbar-links {
+        display: flex;
+      }
+    }
+
+    .navbar-links a {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--foreground);
+      transition: color 0.5s, opacity 0.2s;
+    }
+
+    .navbar-links a:hover {
+      opacity: 0.7;
+    }
+
+    .navbar.scrolled a {
+      color: var(--foreground);
+    }
+
+    .navbar-cta {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.25rem;
+      color: var(--background);
+      opacity: 1;
+      background-color: var(--primary);
+    }
+
+
+    .navbar.scrolled {
+      border-color: var(--primary);
+      opacity: 0.8;
+
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 48rem;
+      padding: 0 1.5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 8vw, 4.5rem);
+      line-height: 1.1;
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      max-width: 28rem;
+      margin: 0 auto;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 3rem;
+      background-color: rgba(255, 255, 255, 0.4);
+      margin: 0 auto 0.5rem;
+    }
+
+    .hero-scroll-label {
+      font-family: var(--font-body);
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ─── Section shared ────────────────────────────────────────── */
+    .section-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    /* ─── Rooms ─────────────────────────────────────────────────── */
+    .rooms-section {
+      padding: 6rem 0;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .rooms-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+
+    .room-card {
+      cursor: pointer;
+      padding: 20px;
+    }
+
+    .room-card-image-wrap {
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      aspect-ratio: 3 / 4;
+    }
+
+    .room-card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .room-card:hover .room-card-image-wrap img {
+      transform: scale(1.05);
+    }
+
+    .room-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .room-desc {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      line-height: 1.7;
+      margin-bottom: 0.75rem;
+    }
+
+    .room-price {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    /* ─── Amenities ─────────────────────────────────────────────── */
+    .amenities-section {
+      padding: 6rem 0;
+      background-color: var(--card);
+    }
+
+    .amenities-icons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .amenities-icons {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .amenity-item {
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .amenity-icon {
+      width: 1.75rem;
+      height: 1.75rem;
+      margin: 0 auto 0.75rem;
+      color: var(--accent);
+    }
+
+    .amenity-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .amenity-label {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .amenities-images {
+      margin: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .amenities-images {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .amenity-feature-image {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .amenity-feature-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .amenity-feature-body {
+      padding: 1.25rem 0;
+    }
+
+    .amenity-feature-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .amenity-feature-desc {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      line-height: 1.7;
+    }
+
+    /* ─── Contact ───────────────────────────────────────────────── */
+    .contact-section {
+      padding: 6rem 0;
+    }
+
+    .contact-grid {
+      margin: 30px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-info-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+      color: var(--accent);
+    }
+
+    .contact-info-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-info-label {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.125rem;
+    }
+
+    .contact-info-value {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      margin-bottom: 0.375rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 0.625rem 0;
+      outline: none;
+      color: var(--foreground);
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .form-submit {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.75rem 2rem;
+      margin-top: 1rem;
+      align-self: flex-start;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .form-submit:hover {
+      opacity: 0.9;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    .footer {
+      padding: 2.5rem 0;
+      margin: 20px;
+      border-top: 1px solid var(--border);
+      background-color: var(--card);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+      }
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-brand-tagline {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: var(--muted-foreground);
+      margin-top: 0.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      transition: opacity 0.2s;
+    }
+
+    .footer-links a:hover {
+      opacity: 0.8;
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: var(--muted-foreground);
+    }
+
+    /* ─── Scroll-reveal animation ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- NAVBAR                                                      -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner section-padding">
+      <a href="#" class="navbar-brand">Aurelian</a>
+
+      <ul class="navbar-links">
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="navbar-cta">BOOK NOW</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- HERO                                                        -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="public/images/hotel-hero.jpg" alt="Aurelian Hotel exterior at golden hour" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Mediterranean Luxury Retreat</p>
+      <h1 class="hero-title">Where Elegance<br />Meets Serenity</h1>
+      <p class="hero-subtitle">
+        Nestled along the coast, Aurelian offers an unforgettable escape where
+        timeless luxury meets the warmth of Mediterranean hospitality.
+      </p>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <p class="hero-scroll-label">Scroll</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ROOMS                                                       -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section class="rooms-section section-padding" id="rooms">
+    <div class="section-header">
+      <p class="section-eyebrow">Accommodations</p>
+      <h2 class="section-title">Our Rooms &amp; Suites</h2>
+    </div>
+
+    <div class="rooms-grid">
+
+      <div class="room-card reveal">
+        <div class="room-card-image-wrap">
+          <img src="public/images/room-1.jpg" alt="Classic Suite" />
+        </div>
+        <h3 class="room-name">Classic Suite</h3>
+        <p class="room-desc">Elegant interiors with garden views and luxurious amenities.</p>
+        <p class="room-price">From $320 / night</p>
+      </div>
+
+      <div class="room-card reveal reveal-delay-1">
+        <div class="room-card-image-wrap">
+          <img src="public/images/room-2.jpg" alt="Ocean View Deluxe" />
+        </div>
+        <h3 class="room-name">Ocean View Deluxe</h3>
+        <p class="room-desc">Panoramic sea views with a private balcony and king bed.</p>
+        <p class="room-price">From $480 / night</p>
+      </div>
+
+      <div class="room-card reveal reveal-delay-2">
+        <div class="room-card-image-wrap">
+          <img src="public/images/room-3.jpg" alt="Penthouse Suite" />
+        </div>
+        <h3 class="room-name">Penthouse Suite</h3>
+        <p class="room-desc">A skyline retreat with panoramic windows and premium furnishings.</p>
+        <p class="room-price">From $750 / night</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- AMENITIES                                                   -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section class="amenities-section section-padding" id="experience">
+    <div class="section-header">
+      <p class="section-eyebrow">The Aurelian Experience</p>
+      <h2 class="section-title">Curated for You</h2>
+    </div>
+
+    <!-- Icon grid -->
+    <div class="amenities-icons">
+
+      <div class="amenity-item reveal">
+        <div class="amenity-icon">
+          <!-- Waves icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+            <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+            <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          </svg>
+        </div>
+        <p class="amenity-label">Infinity Pool</p>
+      </div>
+
+      <div class="amenity-item reveal reveal-delay-1">
+        <div class="amenity-icon">
+          <!-- UtensilsCrossed icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8" />
+            <path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7" />
+            <path d="m2.1 21.8 6.4-6.3" />
+            <path d="m19 5-7 7" />
+          </svg>
+        </div>
+        <p class="amenity-label">Fine Dining</p>
+      </div>
+
+      <div class="amenity-item reveal reveal-delay-1">
+        <div class="amenity-icon">
+          <!-- Sparkles icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+            <path d="M5 3v4" />
+            <path d="M19 17v4" />
+            <path d="M3 5h4" />
+            <path d="M17 19h4" />
+          </svg>
+        </div>
+        <p class="amenity-label">Luxury Spa</p>
+      </div>
+
+      <div class="amenity-item reveal reveal-delay-2">
+        <div class="amenity-icon">
+          <!-- Umbrella icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7" />
+          </svg>
+        </div>
+        <p class="amenity-label">Private Beach</p>
+      </div>
+
+    </div>
+
+    <!-- Feature images -->
+    <div class="amenities-images">
+
+      <div class="reveal">
+        <div class="amenity-feature-image">
+          <img src="public/images/hotel-amenity.jpg" alt="Infinity pool at sunset" />
+        </div>
+        <div class="amenity-feature-body">
+          <h3 class="amenity-feature-title">Pool &amp; Wellness</h3>
+          <p class="amenity-feature-desc">
+            Unwind at our oceanfront infinity pool or rejuvenate with a bespoke spa treatment.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <div class="amenity-feature-image">
+          <img src="public/images/hotel-dining.jpg" alt="Fine dining restaurant" />
+        </div>
+        <div class="amenity-feature-body">
+          <h3 class="amenity-feature-title">Dining</h3>
+          <p class="amenity-feature-desc">
+            Savour locally inspired cuisine prepared by our award-winning culinary team.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- CONTACT                                                     -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <section class="contact-section section-padding" id="contact">
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div>
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="contact-title">We'd Love to<br />Hear From You</h2>
+
+        <div class="contact-info-list">
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <!-- MapPin -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Address</p>
+              <p class="contact-info-value">42 Coastal Drive, Amalfi Coast, Italy</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <!-- Phone -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Phone</p>
+              <p class="contact-info-value">+39 089 123 4567</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <!-- Mail -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Email</p>
+              <p class="contact-info-value">reservations@aurelian.com</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="contact-form reveal" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first-name" />
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last-name" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- FOOTER                                                      -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <footer class="footer section-padding">
+    <div class="footer-inner">
+
+      <div>
+        <span class="footer-brand-name">Aurelian</span>
+        <p class="footer-brand-tagline">Mediterranean Luxury Retreat</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+      </ul>
+
+      <span class="footer-copy">&copy; 2026 Aurelian Hotel</span>
+
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- SCRIPTS                                                     -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll-reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.15});
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+
+</html>
